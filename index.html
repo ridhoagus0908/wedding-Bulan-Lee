@@ -278,9 +278,39 @@ $("#app").innerHTML=`
  <button class="btn fill" type="submit">Kirim</button></form>
  <div class="chips" id="chips" style="display:none;"></div>
  <div class="msgs" id="msgs"></div></section>
-<section id="hadiah"><p class="eyebrow">Tanpa Mengurangi Rasa Hormat</p><h2 class="gold">Amplop Digital</h2>
- <p style="color:var(--mu);margin-bottom:22px">Doa restu Anda adalah hadiah terindah. Namun bila ingin memberi:</p>
- ${CFG.rek.map(r=>`<div class="card rek rv"><div><small>${esc(r.l)}</small><b>${esc(r.no)}</b><small>${esc(r.an)}</small></div><button class="btn" data-copy="${esc(r.no)}">Salin</button></div>`).join("")}</section>
+
+<section id="hadiah">
+  <p class="eyebrow">Tanpa Mengurangi Rasa Hormat</p>
+
+  <h2 class="gold">Wedding Gift</h2>
+
+  <p style="color:var(--mu); margin-bottom:25px">
+    The most beautiful gift you can give us
+  </p>
+
+  <button class="btn fill" id="showGift" type="button">
+    Send gift
+  </button>
+
+  <div id="giftAccounts" style="display:none; margin-top:30px">
+
+    ${CFG.rek.map(r=>`
+      <div class="card rek rv gift-account">
+        <div>
+          <small>${esc(r.l)}</small>
+          <b>${esc(r.no)}</b>
+          <small>${esc(r.an)}</small>
+        </div>
+        <button class="btn" data-copy="${esc(r.no)}"
+          aria-label="Salin nomor rekening">
+          <span aria-hidden="true">▢</span>
+        </button>
+      </div>
+    `).join("")}
+
+  </div>
+</section>
+
 <footer><p class="eyebrow">Terima Kasih</p><h3 class="gold" style="font-size:34px">${esc(W)} &amp; ${esc(P)}</h3><p style="margin:10px 0 22px">Sampai jumpa di hari bahagia</p><button class="btn" id="replay">↻ Replay Opening</button></footer>`;
 
 /* reveal */
@@ -335,6 +365,19 @@ $("#f2").onsubmit=e=>{e.preventDefault();const n=$("#n2").value.trim(),t=$("#u2"
 window.__ld=function(d){if(d&&Array.isArray(d.msgs)&&d.msgs.length){msgs=d.msgs.map(m=>({n:String(m.n||""),t:String(m.t||""),s:m.s==="Hadir"?"Hadir":"Doa"}));draw()}};
 function load(){if(!CFG.api)return;const s=document.createElement("script");s.src=CFG.api+(CFG.api.indexOf("?")>-1?"&":"?")+"callback=__ld&_="+Date.now();s.onload=()=>s.remove();s.onerror=()=>s.remove();document.head.appendChild(s)}
 load();
+  
+$("#showGift").onclick = function(){
+  const accounts = $("#giftAccounts");
+
+  accounts.style.display = "block";
+
+  this.style.display = "none";
+
+  accounts.querySelectorAll(".rv").forEach(el=>{
+    el.classList.add("in");
+  });
+};
+
 /* salin */
 document.addEventListener("click",e=>{const b=e.target.closest("[data-copy]");if(!b)return;const v=b.dataset.copy;
   (navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast("Nomor tersalin")).catch(()=>{const t=document.createElement("textarea");t.value=v;document.body.appendChild(t);t.select();try{document.execCommand("copy");toast("Nomor tersalin")}catch(x){toast("Salin manual: "+v)}t.remove()})});

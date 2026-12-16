@@ -309,15 +309,43 @@ input[type=text],input[type=number],textarea,.seg label{border-radius:0px}
 .hero h1{font-size:60px}#cover h1{font-size:44px}.who h3{font-size:27px}h2{font-size:36px}.wrap::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(rgba(201,162,74,.11) 1.3px,transparent 1.5px),radial-gradient(rgba(201,162,74,.06) 1px,transparent 1.2px);background-size:28px 28px,14px 14px;background-position:0 0,7px 7px;animation:drift 90s linear infinite}@keyframes drift{to{background-position:280px 280px,287px 287px}}
 </style>
 </head>
-<body class="lock"><div id="prog"></div><canvas id="confetti"></canvas>
-<div id="cover"><div class="cover-card">
-  <p class="eyebrow">The Wedding Of</p>
-  <div class="mono gold" id="mono"></div>
-  <h1 class="gold" id="cvNames"></h1>
-  <p class="guest">Kepada Yth. Bapak/Ibu/Saudara/i<b id="guest"></b></p>
-  <button class="btn fill" id="open">✦ Buka Undangan</button>
-  <p style="margin-top:14px;font-size:12px;color:var(--mu)">Ketuk tombol untuk membuka dan memutar musik</p>
-</div></div>
+
+<body class="lock">
+<div id="prog"></div>
+<canvas id="confetti"></canvas>
+
+<div id="cover">
+  <div class="cover-card">
+
+    <p class="eyebrow">The Wedding Of</p>
+
+    <div class="mono gold" id="mono"></div>
+
+    <!-- FOTO PENGANTIN -->
+    <div class="cover-photo">
+      <img src="foto-pengantin.jpg"
+           alt="Foto Pengantin">
+    </div>
+
+    <h1 class="gold" id="cvNames"></h1>
+
+    <p class="guest">
+      Kepada Yth. Bapak/Ibu/Saudara/i
+      <b id="guest"></b>
+    </p>
+
+    <button class="btn fill" id="open">
+      ✦ Buka Undangan
+    </button>
+
+    <p style="margin-top:14px;font-size:12px;color:var(--mu)">
+      Ketuk tombol untuk membuka dan memutar musik
+    </p>
+
+  </div>
+</div>
+</body>
+
 <button class="music" id="music" aria-label="Putar atau jeda musik">♪</button>
 <div class="wrap" id="app"></div>
 <div class="dock" id="dock"><nav>

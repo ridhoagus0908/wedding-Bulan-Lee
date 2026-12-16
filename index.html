@@ -276,7 +276,7 @@ $("#app").innerHTML=`
  <form id="f2" class="card"><div><label for="n2">Nama</label><input id="n2" type="text" required maxlength="60"></div>
  <div><label for="u2">Ucapan & doa</label><textarea id="u2" rows="3" required maxlength="300"></textarea></div>
  <button class="btn fill" type="submit">Kirim</button></form>
- <div class="chips" id="chips"><button class="chip" data-f="all" aria-pressed="true">Semua</button><button class="chip" data-f="Hadir" aria-pressed="false">Hadir</button><button class="chip" data-f="Doa" aria-pressed="false">Doa</button></div>
+ <div class="chips" id="chips" style="display:none;"></div>
  <div class="msgs" id="msgs"></div></section>
 <section id="hadiah"><p class="eyebrow">Tanpa Mengurangi Rasa Hormat</p><h2 class="gold">Amplop Digital</h2>
  <p style="color:var(--mu);margin-bottom:22px">Doa restu Anda adalah hadiah terindah. Namun bila ingin memberi:</p>
@@ -309,8 +309,19 @@ $("#gp").onclick=()=>gal.scrollBy({left:-gal.clientWidth*.7,behavior:"smooth"});
 $("#gx").onclick=()=>gal.scrollBy({left:gal.clientWidth*.7,behavior:"smooth"});
 /* ucapan & rsvp */
 let msgs=[{n:"Keluarga Besar",t:"Selamat menempuh hidup baru. Semoga selalu sakinah, mawaddah, warahmah.",s:"Doa"},{n:"Sahabat Kampus",t:"Barakallahu lakuma wa baraka alaikuma. Bahagia selalu untuk kalian.",s:"Doa"}],flt="all";
-function draw(){const l=msgs.filter(m=>flt==="all"||m.s===flt);
-  $("#msgs").innerHTML=l.length?l.map(m=>`<div class="msg"><b>${esc(m.n)}</b><em>${esc(m.s)}</em><p>${esc(m.t)}</p></div>`).join(""):'<p style="color:var(--mu)">Belum ada pesan.</p>'}
+function draw(){
+  const l = msgs.filter(m => m.s === "Doa");
+
+  $("#msgs").innerHTML = l.length
+    ? l.map(m => `
+      <div class="msg">
+        <b>${esc(m.n)}</b>
+        <em>Doa</em>
+        <p>${esc(m.t)}</p>
+      </div>
+    `).join("")
+    : '<p style="color:var(--mu)">Belum ada doa.</p>';
+}
 draw();
 $("#chips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;flt=b.dataset.f;document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));draw()};
 function toast(t){const e=document.createElement("div");e.className="toast";e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2200)}

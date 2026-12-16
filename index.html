@@ -7,6 +7,112 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Marcellus+SC&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
+  
+.gift-subtitle {
+  color: var(--mu);
+  margin: 12px 0 25px;
+}
+
+.gift-accounts {
+  display: grid;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.gift-card {
+  display: flex;
+  align-items: center;
+  min-height: 76px;
+  overflow: hidden;
+  border-radius: 25px;
+  background: rgba(35, 31, 29, .82);
+  box-shadow: 0 5px 15px rgba(0,0,0,.22);
+  text-align: left;
+  color: #fff;
+}
+
+.gift-logo {
+  width: 110px;
+  min-width: 110px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  padding: 9px;
+}
+
+.gift-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.gift-logo span {
+  color: #333;
+  font-size: 12px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.gift-info {
+  flex: 1;
+  min-width: 0;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gift-info small {
+  color: #d7bd8a;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.gift-info b {
+  font-size: 16px;
+  letter-spacing: .5px;
+  overflow-wrap: anywhere;
+}
+
+.gift-info span {
+  color: #ddd;
+  font-size: 13px;
+}
+
+.gift-copy {
+  width: 52px;
+  min-width: 52px;
+  height: 60px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.gift-copy:hover {
+  color: var(--gd);
+}
+
+@media(max-width:400px) {
+  .gift-logo {
+    width: 85px;
+    min-width: 85px;
+  }
+
+  .gift-info b {
+    font-size: 13px;
+  }
+
+  .gift-copy {
+    width: 42px;
+    min-width: 42px;
+  }
+}
+
 :root{--bg:#130e0a;--sf:#221a0f;--gd:#c9a24a;--tx:#f1e6d2;--mu:#a89a82;--ln:rgba(201,162,74,.28);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -234,7 +340,28 @@ const CFG={
   ayat:"“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu merasa tenteram.”",
   ayatSumber:"QS. Ar-Rum: 21",
   kisah:[["2020","Sebuah pertemuan sederhana di kampus mempertemukan dua hati."],["2023","Kami mengikat niat bersama kedua keluarga."],["2027","Menuju hari bahagia kami."]],
-  rek:[{l:"Transfer BCA",no:"1234567890",an:"a.n Rania P."},{l:"E-Wallet · DANA / GoPay",no:"081234567890",an:"a.n Dimas A."}],
+  
+rek:[
+  {
+    l:"BANK BCA",
+    no:"1234567890",
+    an:"Diky Satria",
+    logo:"img/bca.png"
+  },
+  {
+    l:"BANK BRI",
+    no:"217401004959531",
+    an:"Melinia Aulia Putri",
+    logo:"img/bri.png"
+  },
+  {
+    l:"BANK SUMSEL BABEL",
+    no:"16909009566",
+    an:"Melinia Aulia Putri",
+    logo:"img/sumselbabel.png"
+  }
+],
+
   foto:{pria:"pria.jpg",wanita:"wanita.jpg",galeri:["s1.jpg","s2.jpg","s3.jpg","s4.jpg","s5.jpg"]}
 };
 if(CFG.bg){const u="url('"+String(CFG.bg).replace(/'/g,"%27")+"')";document.documentElement.style.setProperty("--bgimg",u);const bp=document.createElement("div");bp.id="bgp";bp.style.backgroundImage=u;document.body.prepend(bp)}
@@ -279,12 +406,12 @@ $("#app").innerHTML=`
  <div class="chips" id="chips" style="display:none;"></div>
  <div class="msgs" id="msgs"></div></section>
 
+
 <section id="hadiah">
   <p class="eyebrow">Tanpa Mengurangi Rasa Hormat</p>
-
   <h2 class="gold">Wedding Gift</h2>
 
-  <p style="color:var(--mu); margin-bottom:25px">
+  <p class="gift-subtitle">
     The most beautiful gift you can give us
   </p>
 
@@ -292,22 +419,35 @@ $("#app").innerHTML=`
     Send gift
   </button>
 
-  <div id="giftAccounts" style="display:none; margin-top:30px">
-
+  <div id="giftAccounts" class="gift-accounts" style="display:none">
     ${CFG.rek.map(r=>`
-      <div class="card rek rv gift-account">
-        <div>
+      <div class="gift-card rv">
+        <div class="gift-logo">
+          ${r.logo
+            ? `<img src="${esc(r.logo)}" alt="${esc(r.l)}">`
+            : `<span>${esc(r.l)}</span>`
+          }
+        </div>
+
+        <div class="gift-info">
           <small>${esc(r.l)}</small>
           <b>${esc(r.no)}</b>
-          <small>${esc(r.an)}</small>
+          <span>${esc(r.an)}</span>
         </div>
-        <button class="btn" data-copy="${esc(r.no)}"
+
+        <button class="gift-copy"
+          type="button"
+          data-copy="${esc(r.no)}"
           aria-label="Salin nomor rekening">
-          <span aria-hidden="true">▢</span>
+          <svg viewBox="0 0 24 24" width="25" height="25"
+               fill="none" stroke="currentColor"
+               stroke-width="2.2">
+            <rect x="8" y="7" width="12" height="14" rx="2"/>
+            <path d="M16 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3"/>
+          </svg>
         </button>
       </div>
     `).join("")}
-
   </div>
 </section>
 

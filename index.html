@@ -333,17 +333,17 @@ input[type=text],input[type=number],textarea,.seg label{border-radius:0px}
 const CFG={
   ending:"s2.jpg", /* foto penutup */
   endingColor:"#00858b",
-  endingWA:"6281260692587",
+  endingWA:"",
   pria:{nama:"Lee Min Hoo",panggil:"Lee",ortu:"Putra dari Bapak Aditya Pratama & Ibu Sekar Wulandari"},
   wanita:{nama:"Bulan Sutena",panggil:"Bulan",ortu:"Putri dari Bapak Mahendra Wijaya & Ibu Ratna Maharani"},
   tanggal:"2027-06-20T08:00:00+07:00",
   tglText:"Minggu, 20 Juni 2027",
-  bg:"s1",                          /* foto latar (opsional), mis. "latar.jpg" */
+  bg:"s1.jpg",                          /* foto latar (opsional), mis. "latar.jpg" */
   acara:[{n:"Akad Nikah",j:"08:00 WIB"},{n:"Resepsi",j:"11:00 WIB – selesai"}],
   lokasi:"Grand Mutiara Ballroom",kota:"Jakarta",
   maps:"https://maps.google.com/?q=Grand+Mutiara+Ballroom+Jakarta",
   musik:"musik.mp3",              /* taruh file musik di folder yang sama */
-  api:"https://script.google.com/macros/s/AKfycbw86LzM2vrA3_vOt_o2ZbzSwkXaXDzGOCoQjAv9YQVbnGcWr9wW1BxJYC_bdWSFmoxPWw/exec",                          /* isi URL Google Apps Script agar RSVP & ucapan tersimpan */
+  api:"",                          /* isi URL Google Apps Script agar RSVP & ucapan tersimpan */
   ayat:"“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu merasa tenteram.”",
   ayatSumber:"QS. Ar-Rum: 21",
   kisah:[["2020","Sebuah pertemuan sederhana di kampus mempertemukan dua hati."],["2023","Kami mengikat niat bersama kedua keluarga."],["2027","Menuju hari bahagia kami."]],
@@ -351,20 +351,20 @@ const CFG={
 rek:[
   {
     l:"BANK BCA",
-    no:"1234567890",
-    an:"Diky Satria",
+    no:"0000000000",
+    an:"Rekening Demo",
     logo:"BCA.png"
   },
   {
     l:"BANK BRI",
-    no:"217401004959531",
-    an:"Melinia Aulia Putri",
+    no:"0000000000",
+    an:"Rekening Demo",
     logo:"BRI.png"
   },
   {
     l:"BANK SUMSEL BABEL",
-    no:"16909009566",
-    an:"Melinia Aulia Putri",
+    no:"0000000000",
+    an:"Rekening Demo",
     logo:"SUMSEL BABEL.jpg"
   }
 ],
@@ -419,7 +419,7 @@ $("#app").innerHTML=`
   <h2 class="gold">Wedding Gift</h2>
 
   <p class="gift-subtitle">
-    The most beautiful gift you can give us
+    Contoh rekening demo — jangan melakukan transfer
   </p>
 
   <button class="btn fill" id="showGift" type="button">
@@ -463,8 +463,8 @@ $("#app").innerHTML=`
 <p class="ending-salam">Wassalamualaikum Wr. Wb.</p>
 <p class="ending-happy">Kami yang berbahagia</p>
 <h3 class="ending-names">${esc(W)} &amp; ${esc(P)}</h3>
-<p class="ending-credit">Made with ♥ by</p><div class="ending-brand">RuangJanji</div><p class="ending-credit">Digital Wedding Invitation</p>
-<a class="ending-wa" href="https://wa.me/${esc(CFG.endingWA)}" target="_blank" rel="noopener" aria-label="WhatsApp RuangJanji"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20l1.4-4A9 9 0 1 1 9 20z"/><path d="M9 7c-4 3 4 11 7 7l-3-2-1 1-3-3 1-1z"/></svg></a>
+<p class="ending-credit">Made with ♥ by</p><div class="ending-brand">Vowelle</div><p class="ending-credit">Digital Wedding Invitation</p>
+
 <button id="replay" type="button">Ulangi undangan</button></div></footer>`;
 
 const endingEl=$("#ending");
@@ -515,9 +515,9 @@ function toast(t){const e=document.createElement("div");e.className="toast";e.te
 function kirim(data){if(!CFG.api)return;try{fetch(CFG.api,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(data)}).then(()=>setTimeout(load,1800)).catch(()=>{})}catch(e){}}
 $("#f1").onsubmit=e=>{e.preventDefault();const n=$("#n1").value.trim(),h=e.target.h.value,j=$("#j1").value;
   kirim({tipe:"rsvp",nama:n,hadir:h,jumlah:j});
-  msgs.unshift({n,t:h==="Hadir"?`Akan hadir (${j} orang)`:"Mohon maaf, berhalangan hadir",s:"Hadir"});draw();e.target.reset();toast("Terima kasih, konfirmasi terkirim")};
+  msgs.unshift({n,t:h==="Hadir"?`Akan hadir (${j} orang)`:"Mohon maaf, berhalangan hadir",s:"Hadir"});draw();e.target.reset();toast("Demo: konfirmasi tidak dikirim")};
 $("#f2").onsubmit=e=>{e.preventDefault();const n=$("#n2").value.trim(),t=$("#u2").value.trim();
-  kirim({tipe:"ucapan",nama:n,ucapan:t});msgs.unshift({n,t,s:"Doa"});draw();e.target.reset();toast("Ucapan terkirim, terima kasih")};
+  kirim({tipe:"ucapan",nama:n,ucapan:t});msgs.unshift({n,t,s:"Doa"});draw();e.target.reset();toast("Demo: ucapan tidak dikirim")};
 /* muat ucapan & RSVP dari Google Sheets */
 window.__ld=function(d){if(d&&Array.isArray(d.msgs)&&d.msgs.length){msgs=d.msgs.map(m=>({n:String(m.n||""),t:String(m.t||""),s:m.s==="Hadir"?"Hadir":"Doa"}));draw()}};
 function load(){if(!CFG.api)return;const s=document.createElement("script");s.src=CFG.api+(CFG.api.indexOf("?")>-1?"&":"?")+"callback=__ld&_="+Date.now();s.onload=()=>s.remove();s.onerror=()=>s.remove();document.head.appendChild(s)}
